@@ -327,3 +327,32 @@ body.intro-lock{overflow:hidden}
 .about-collage{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:1000px;margin:46px auto 80px;padding:0 20px}
 .about-collage img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/2}
 @media (max-width:640px){.about-collage{grid-template-columns:1fr}}
+
+/* ===== gallery detail pages ===== */
+.detail-head{padding-top:20px}
+.back-link{display:inline-block;margin-top:10px;font-size:13px;letter-spacing:.1em;color:var(--muted);transition:.25s}
+.back-link:hover{color:#111}
+.detail-stack{display:flex;flex-direction:column;gap:16px;max-width:1000px;margin:24px auto 90px;padding:0 20px}
+.detail-stack img{width:100%;border-radius:4px;background:#f4f4f4}
+.gcard-link{cursor:pointer}
+.gcard-link::before{content:"›";position:absolute;right:16px;top:14px;z-index:3;color:#fff;font-size:22px;opacity:.75;transition:.3s}
+.gcard-link:hover::before{right:12px;opacity:1}
+
+/* ===== press (year sections) ===== */
+.press-year{padding:26px 0 20px}
+.year-h{font-size:22px;font-weight:700;color:#111;letter-spacing:.04em;padding:18px 0 8px;border-bottom:2px solid #111;margin-bottom:26px}
+.press-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 24px;padding-bottom:26px}
+.pcard{display:block;transition:transform .35s var(--ease)}
+.pcard:hover{transform:translateY(-6px)}
+.pcard .ph{aspect-ratio:16/11;background:#f4f4f4 center/cover no-repeat;border:1px solid var(--line);overflow:hidden}
+.pcard .ph.noimg{display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#1a1a22,#2c2740 60%,#3a2f2f);border:0}
+.pcard .ph.noimg span{color:#e4cf9a;font-size:15px;font-weight:600;letter-spacing:.06em;text-align:center;padding:0 12px}
+.pcard .src{font-size:11px;letter-spacing:.12em;color:var(--red);font-weight:700;text-transform:uppercase;margin-top:11px}
+.pcard .t{font-size:13.5px;font-weight:600;color:#222;line-height:1.55;margin-top:5px}
+@media (max-width:1000px){.press-grid{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.press-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.press-grid{grid-template-columns:1fr}}
+
+.pcard .ph{position:relative}
+.pcard .ph .thumb{width:100%;height:100%;object-fit:cover;display:block}

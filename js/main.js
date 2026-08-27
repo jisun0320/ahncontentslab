@@ -50,7 +50,7 @@
   var lb = document.querySelector(".lightbox");
   if (lb) {
     var lbImg = lb.querySelector("img");
-    document.querySelectorAll(".gcard").forEach(function (c) {
+    document.querySelectorAll(".gcard:not(.gcard-link)").forEach(function (c) {
       c.addEventListener("click", function () {
         var m = c.style.backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);
         if (m) { lbImg.src = m[1]; lb.classList.add("open"); }
@@ -199,4 +199,17 @@
     else running = false;
   }
   requestAnimationFrame(draw);
+})();
+
+
+// ===== press thumbnail fallback (external og:image blocked -> show source card) =====
+(function pressThumbFallback(){
+  document.querySelectorAll('.pcard .ph .thumb').forEach(function(img){
+    img.addEventListener('error', function(){
+      var ph = img.closest('.ph');
+      if(!ph) return;
+      ph.classList.add('noimg');
+      ph.innerHTML = '<span>' + (ph.getAttribute('data-src')||'') + '</span>';
+    });
+  });
 })();
