@@ -106,36 +106,60 @@
   }, 3200);
 })();
 
-// ===== cursor saturn follower (dark & sparkling) =====
+// ===== cursor shooting-star / galaxy follower (bright & shiny) =====
 (function () {
   if (window.matchMedia("(hover:none)").matches) return;
   var el = document.createElement("div");
   el.className = "cursor-saturn";
   el.innerHTML =
-    '<svg width="34" height="34" viewBox="0 0 48 48" fill="none">' +
-    '<defs><radialGradient id="satG" cx="35%" cy="30%" r="75%">' +
-    '<stop offset="0%" stop-color="#4a4370"/><stop offset="55%" stop-color="#2a2547"/><stop offset="100%" stop-color="#14112a"/>' +
-    '</radialGradient></defs>' +
-    '<g transform="rotate(-18 24 24)">' +
-    '<ellipse cx="24" cy="24" rx="21" ry="7.5" stroke="#8f83c9" stroke-width="1.6" opacity=".45"/>' +
-    '<circle cx="24" cy="24" r="11" fill="url(#satG)"/>' +
-    '<path d="M3 24a21 7.5 0 0 0 42 0" stroke="#b8a9e8" stroke-width="1.8" opacity=".85" fill="none"/>' +
-    '<ellipse cx="24" cy="24" rx="16" ry="5.4" stroke="#6f639e" stroke-width="1" opacity=".4"/>' +
+    '<svg width="46" height="46" viewBox="0 0 56 56" fill="none">' +
+    '<defs>' +
+    '<radialGradient id="glowG" cx="50%" cy="50%" r="50%">' +
+    '<stop offset="0%" stop-color="#eaf1ff" stop-opacity=".95"/>' +
+    '<stop offset="34%" stop-color="#9c8bff" stop-opacity=".6"/>' +
+    '<stop offset="70%" stop-color="#6a4bd6" stop-opacity=".22"/>' +
+    '<stop offset="100%" stop-color="#3a2080" stop-opacity="0"/>' +
+    '</radialGradient>' +
+    '<radialGradient id="coreG" cx="50%" cy="45%" r="55%">' +
+    '<stop offset="0%" stop-color="#ffffff"/>' +
+    '<stop offset="42%" stop-color="#e7ecff"/>' +
+    '<stop offset="100%" stop-color="#b9a9ff"/>' +
+    '</radialGradient>' +
+    '<linearGradient id="tailG" x1="0" y1="0.5" x2="1" y2="0.5">' +
+    '<stop offset="0%" stop-color="#cfe0ff" stop-opacity="0"/>' +
+    '<stop offset="65%" stop-color="#d7c6ff" stop-opacity=".55"/>' +
+    '<stop offset="100%" stop-color="#ffffff" stop-opacity=".95"/>' +
+    '</linearGradient>' +
+    '</defs>' +
+    '<circle cx="28" cy="28" r="26" fill="url(#glowG)"/>' +
+    '<g class="rot">' +
+    '<path d="M2 28 L26 24.4 Q28 28 26 31.6 Z" fill="url(#tailG)"/>' +
     '</g>' +
-    '<circle class="spk s1" cx="9" cy="10" r="1.4" fill="#fff"/>' +
-    '<circle class="spk s2" cx="40" cy="13" r="1.1" fill="#e4cf9a"/>' +
-    '<circle class="spk s3" cx="37" cy="38" r="1.3" fill="#cfc3ff"/>' +
-    '<circle class="spk s4" cx="10" cy="36" r="0.9" fill="#fff"/>' +
+    '<path class="starcore" d="M28 11 L30.7 25.3 L45 28 L30.7 30.7 L28 45 L25.3 30.7 L11 28 L25.3 25.3 Z" fill="url(#coreG)"/>' +
+    '<circle cx="28" cy="28" r="3.4" fill="#ffffff"/>' +
+    '<circle class="spk s1" cx="12" cy="13" r="1.5" fill="#ffffff"/>' +
+    '<circle class="spk s2" cx="45" cy="15" r="1.2" fill="#fff2c8"/>' +
+    '<circle class="spk s3" cx="43" cy="43" r="1.4" fill="#d6ccff"/>' +
+    '<circle class="spk s4" cx="13" cy="42" r="1.0" fill="#ffffff"/>' +
     '</svg>';
   document.body.appendChild(el);
-  var mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my;
-  addEventListener("mousemove", function (e) { mx = e.clientX + 20; my = e.clientY + 22; });
+  var rot = el.querySelector(".rot");
+  var mx = innerWidth / 2, my = innerHeight / 2, x = mx, y = my, ang = 0;
+  addEventListener("mousemove", function (e) { mx = e.clientX + 22; my = e.clientY + 24; });
   addEventListener("mousedown", function () {
     el.classList.remove("clicked"); void el.offsetWidth; el.classList.add("clicked");
   });
   (function loop() {
-    x += (mx - x) * 0.12; y += (my - y) * 0.12;
-    el.style.transform = "translate(" + (x - 17) + "px," + (y - 17) + "px)";
+    var dx = mx - x, dy = my - y;
+    x += dx * 0.14; y += dy * 0.14;
+    var sp = Math.sqrt(dx * dx + dy * dy);
+    if (sp > 1.4) {                                   // aim comet tail back along the travel path
+      var target = Math.atan2(dy, dx) * 180 / Math.PI;
+      var d = ((target - ang + 540) % 360) - 180;     // shortest angular delta
+      ang += d * 0.25;
+    }
+    if (rot) rot.setAttribute("transform", "rotate(" + ang.toFixed(1) + " 28 28)");
+    el.style.transform = "translate(" + (x - 23) + "px," + (y - 23) + "px)";
     requestAnimationFrame(loop);
   })();
 })();

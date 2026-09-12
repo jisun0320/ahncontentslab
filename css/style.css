@@ -291,15 +291,17 @@ body.intro-lock{overflow:hidden}
 /* ===== cursor saturn (replaces earth) ===== */
 .cursor-saturn{
   position:fixed;left:0;top:0;z-index:4000;pointer-events:none;will-change:transform;
-  filter:drop-shadow(0 0 7px rgba(140,120,220,.55)) drop-shadow(0 2px 5px rgba(0,0,0,.35));
+  filter:drop-shadow(0 0 6px rgba(200,215,255,.95)) drop-shadow(0 0 16px rgba(150,120,255,.75)) drop-shadow(0 0 30px rgba(120,80,240,.45));
 }
-.cursor-saturn.clicked svg{animation:satPop .5s cubic-bezier(.2,.9,.3,1.4)}
-@keyframes satPop{0%{transform:scale(1)}40%{transform:scale(1.55) rotate(24deg)}100%{transform:scale(1) rotate(0)}}
-.cursor-saturn .spk{opacity:.15;transform-origin:center;animation:twinkle 1.8s ease-in-out infinite}
-.cursor-saturn .s2{animation-delay:.45s}
-.cursor-saturn .s3{animation-delay:.9s}
-.cursor-saturn .s4{animation-delay:1.3s}
-@keyframes twinkle{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:1;transform:scale(1.35)}}
+.cursor-saturn .starcore{transform-origin:28px 28px;animation:starPulse 2.4s ease-in-out infinite}
+@keyframes starPulse{0%,100%{transform:scale(1) rotate(0);opacity:.92}50%{transform:scale(1.14) rotate(8deg);opacity:1}}
+.cursor-saturn.clicked svg{animation:satPop .55s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes satPop{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(26deg)}100%{transform:scale(1) rotate(0)}}
+.cursor-saturn .spk{opacity:.3;transform-origin:center;animation:twinkle 1.5s ease-in-out infinite}
+.cursor-saturn .s2{animation-delay:.4s}
+.cursor-saturn .s3{animation-delay:.8s}
+.cursor-saturn .s4{animation-delay:1.15s}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
 @media (hover:none),(max-width:760px){.cursor-saturn{display:none}}
 
 /* splash starfield */
