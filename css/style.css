@@ -146,7 +146,7 @@ main.no-pad{padding-top:0}
 
 @media (max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.video-row{grid-template-columns:1fr}}
-@media (max-width:480px){.cards{grid-template-columns:1fr}}
+@media (max-width:480px){.cards{grid-template-columns:repeat(2,1fr);gap:22px 12px}.cards .cardp .cap .t{font-size:13px}.cards .cardp .cap .d{font-size:11px}}
 
 /* ---------- Gallery ---------- */
 .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:50px 0 80px}
@@ -303,6 +303,14 @@ body.intro-lock{overflow:hidden}
 .cursor-saturn .s4{animation-delay:1.15s}
 @keyframes twinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1.5)}}
 @media (hover:none),(max-width:760px){.cursor-saturn{display:none}}
+
+/* abyss shorts vertical players */
+.shorts-embeds{display:flex;flex-wrap:wrap;gap:34px;justify-content:center;padding:20px 0 80px}
+.sh-embed{width:300px;max-width:82vw}
+.sh-frame{position:relative;aspect-ratio:9/16;background:#000;overflow:hidden;border:1px solid var(--line)}
+.sh-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.sh-cap{margin-top:13px;font-weight:700;text-align:center;font-size:15px}
+.sh-cap .s{display:block;color:var(--muted);font-size:13px;font-weight:400;margin-top:3px;letter-spacing:1px}
 
 /* splash starfield */
 .intro-splash .is-stars{position:absolute;inset:0;width:100%;height:100%}
