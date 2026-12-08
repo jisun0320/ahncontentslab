@@ -31,7 +31,7 @@
   <div class="nav-backdrop"></div>
   <main class="no-pad">
     <section class="hero">
-      <div class="hero-video vertical"><iframe src="https://www.youtube.com/embed/Xz5u01rRiDM?autoplay=1&mute=1&loop=1&playlist=Xz5u01rRiDM&controls=0&playsinline=1&rel=0&modestbranding=1" title="AHN CONTENTS LaB" loading="lazy" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>
+      <div class="hero-video vertical"><iframe id="heroPlayer" src="https://www.youtube.com/embed/Xz5u01rRiDM?autoplay=1&mute=1&loop=1&playlist=Xz5u01rRiDM&controls=0&playsinline=1&rel=0&modestbranding=1&showinfo=0&iv_load_policy=3&disablekb=1&fs=0&enablejsapi=1" title="AHN CONTENTS LaB" allow="autoplay;encrypted-media" frameborder="0"></iframe></div>
       <div class="hero-content">
         <h1 class="reveal in">CREATION<br>Growth<br>Challenge</h1>
         <a class="ig-btn reveal in" data-d="2" href="https://www.instagram.com/ahn_contents_lab_official?igsh=ZDJhYjVnMGJzY2po&utm_source=qr" target="_blank" rel="noopener">instagram</a>
@@ -68,9 +68,9 @@
     <div class="acl-popup-box">
       <button class="acl-popup-x" id="aclPopupX" aria-label="닫기">&times;</button>
       <div class="acl-popup-kicker">NEW YEAR, NEW SOUND</div>
-      <h2>AHN CONTENTS LaB <span>&times;</span> STARCH</h2>
+      <h2>AHN CONTENTS LaB <span class="nbx"><span>&times;</span> STARCH</span></h2>
       <p class="pp-lead">2027년 1월, 새로운 월간 공연 시리즈가 시작됩니다.</p>
-      <p>2027년 1월부터 안성균과 다양한 게스트 아티스트가 함께하는<br>월간 라이브 프로젝트.<br>2027년, 매달 새롭게 펼쳐질 무대를 기대해 주세요.</p>
+      <p>2027년 1월부터 안성균과<br>다양한 게스트 아티스트가 함께하는<br>월간 라이브 프로젝트.<br>2027년, 매달 새롭게 펼쳐질 무대를 기대해 주세요.</p>
       <div class="acl-popup-dates">
         <a href="starch-program.html#2027-01">1월 7일<span>바이올리니스트 정지훈</span></a>
         <a href="starch-program.html#2027-02">2월 5일<span>첼리스트 최영</span></a>
@@ -98,6 +98,21 @@
   </footer>
   <button class="to-top" aria-label="맨 위로">↑</button>
   <script src="js/main.js"></script>
+  <script>
+  /* ===== hero background video: force muted autoplay + loop, no clicks ===== */
+  (function(){
+    var tag=document.createElement('script'); tag.src='https://www.youtube.com/iframe_api';
+    document.head.appendChild(tag);
+    window.onYouTubeIframeAPIReady=function(){
+      try{
+        new YT.Player('heroPlayer',{events:{
+          onReady:function(e){ e.target.mute(); e.target.playVideo(); },
+          onStateChange:function(e){ if(e.data===YT.PlayerState.ENDED){ e.target.playVideo(); } }
+        }});
+      }catch(err){}
+    };
+  })();
+  </script>
   <script>
   /* ===== STARCH announcement popup ===== */
   (function(){

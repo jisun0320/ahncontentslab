@@ -219,6 +219,21 @@ body:not(.en) .lang-en{display:none}
 .venue-note .vn-h+p{margin:0 0 14px}
 .venue-note p{font-size:12.5px;line-height:1.75;color:#666}
 .venue-note p:last-child{margin-bottom:0}
+
+/* keep Korean words intact + mobile fit */
+.nbx{white-space:nowrap}
+.acl-popup-box,.acl-popup-box p,.starch-intro,.prog-concept,.prog-concept p,.prog-sec,.prog-sec p,.venue-note,.venue-note p,.cards .cap,.page-title-dark,.page-title-light{word-break:keep-all}
+.starch-intro strong,.prog-kicker{white-space:nowrap}
+/* uniform project/history cards: 2-line title reserve + compact date */
+.cards .cardp .cap .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.cards .cardp .cap .d{font-size:12px}
+.page-dark .cards .cardp .cap .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:480px){
+  .starch-intro strong{font-size:14px!important;letter-spacing:.3px!important}
+  .prog-kicker{font-size:13px;letter-spacing:.3px}
+  .cards .cardp .cap .d{font-size:10.5px}
+  .cards .cardp .cap .t{font-size:13px}
+}
 .btn-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 /* starch concept + guest profile */
 .prog-concept{max-width:860px;margin:0 auto 6px;text-align:center}
