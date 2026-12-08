@@ -181,3 +181,22 @@
     });
   });
 })();
+
+// ===== global language toggle (site-wide KO/EN) =====
+(function () {
+  function apply(l) {
+    document.body.classList.toggle("en", l === "en");
+    document.querySelectorAll(".lang-toggle button").forEach(function (b) {
+      b.classList.toggle("on", b.getAttribute("data-lang") === l);
+    });
+    try { localStorage.setItem("aclLang", l); } catch (e) {}
+    document.dispatchEvent(new CustomEvent("aclLang", { detail: l }));
+  }
+  var saved = "ko";
+  try { var s = localStorage.getItem("aclLang"); if (s) saved = s; } catch (e) {}
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest ? e.target.closest(".lang-toggle button") : null;
+    if (b) apply(b.getAttribute("data-lang"));
+  });
+  apply(saved === "en" ? "en" : "ko");
+})();

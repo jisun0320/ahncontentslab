@@ -30,6 +30,7 @@ img{max-width:100%;display:block}
 .site-header.scrolled{border-bottom-color:var(--line);box-shadow:0 2px 14px rgba(0,0,0,.05)}
 .nav-inner{width:100%;max-width:1400px;margin:0 auto;padding:0 40px;
   display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{margin-right:auto}
 .brand img{height:70px;width:auto}
 .nav-menu{display:flex;align-items:center;gap:8px;list-style:none}
 .nav-menu>li{position:relative}
@@ -131,7 +132,7 @@ main{padding-top:var(--nav-h)}
 main.no-pad{padding-top:0}
 
 /* ---------- Card grids (posters + captions) ---------- */
-.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:34px 26px;padding:50px 0 80px}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px 26px;padding:50px 0 80px}
 .cardp .ph{position:relative;aspect-ratio:3/4.2;background:#f4f4f4 center/cover no-repeat;border:1px solid var(--line)}
 .cardp .cap{padding:12px 2px 0}
 .cardp .cap .t{font-size:15px;font-weight:700;color:#222;line-height:1.45}
@@ -144,9 +145,9 @@ main.no-pad{padding-top:0}
 .cardp .soon span{font-family:Georgia,'Times New Roman',serif;font-size:20px;color:#222}
 .page-dark .cardp .soon{border:0}
 
-@media (max-width:1100px){.cards{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:800px){.cards{grid-template-columns:repeat(2,1fr)}.video-row{grid-template-columns:1fr}}
-@media (max-width:480px){.cards{grid-template-columns:repeat(2,1fr);gap:22px 12px}.cards .cardp .cap .t{font-size:13px}.cards .cardp .cap .d{font-size:11px}}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:800px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.video-row{grid-template-columns:1fr}}
+@media (max-width:480px){.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}.cards .cardp .cap .t{font-size:13px}.cards .cardp .cap .d{font-size:11px}}
 
 /* ---------- Gallery ---------- */
 .gcards{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;padding:50px 0 80px}
@@ -204,14 +205,25 @@ main.no-pad{padding-top:0}
 @media (max-width:480px){.unibtn{min-width:0;width:100%;margin:5px 0}}
 
 /* language toggle (STARCH pages) */
-.lang-toggle{position:absolute;top:0;right:0;display:inline-flex;border:1px solid #bdbdc7;border-radius:20px;overflow:hidden;font-size:12px}
-.lang-toggle button{background:#fff;border:0;padding:6px 13px;cursor:pointer;color:#888;letter-spacing:.5px}
-.lang-toggle button.on{background:#222;color:#fff}
-.page-dark .lang-toggle{border-color:#555}
-.page-dark .lang-toggle button{background:transparent;color:#999}
-.page-dark .lang-toggle button.on{background:#fff;color:#111}
+.lang-toggle{display:inline-flex;flex:0 0 auto;border:1px solid #bdbdc7;border-radius:20px;overflow:hidden;font-size:12px;margin-left:14px}
+.lang-toggle button{background:#fff;border:0;padding:6px 12px;cursor:pointer;color:#999;letter-spacing:.5px;line-height:1}
+.lang-toggle button.on{background:#111;color:#fff}
 body.en .lang-ko{display:none}
 body:not(.en) .lang-en{display:none}
+@media (max-width:960px){.lang-toggle{margin-left:0;margin-right:12px}}
+
+/* contact / inquiry form */
+.contact-wrap{max-width:640px;margin:0 auto;padding:4px 20px 90px}
+.contact-intro{text-align:center;color:#555;font-size:15px;line-height:1.9;margin-bottom:30px;word-break:keep-all}
+.cform label{display:block;font-size:13px;font-weight:700;color:#333;margin:18px 0 7px;letter-spacing:.3px}
+.cform input,.cform select,.cform textarea{width:100%;box-sizing:border-box;border:1px solid #cfcfd6;border-radius:4px;
+  padding:12px 14px;font-size:14px;font-family:inherit;color:#222;background:#fff;transition:border-color .2s}
+.cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:#111}
+.cform textarea{min-height:150px;resize:vertical}
+.cform .submit{margin-top:26px;width:100%;background:#111;color:#fff;border:0;padding:16px;font-size:15px;letter-spacing:1px;border-radius:4px;cursor:pointer;transition:background .25s}
+.cform .submit:hover{background:#333}
+.cform .req{color:var(--red)}
+.form-note{font-size:12px;color:#999;margin-top:16px;line-height:1.7;text-align:center;word-break:keep-all}
 
 /* bilingual venue notice */
 .venue-note{background:#f7f7f9;border:1px solid #ececf1;border-radius:4px;padding:16px 18px;margin-top:12px}
@@ -223,21 +235,24 @@ body:not(.en) .lang-en{display:none}
 /* keep Korean words intact + mobile fit */
 .nbx{white-space:nowrap}
 .acl-popup-box,.acl-popup-box p,.starch-intro,.prog-concept,.prog-concept p,.prog-sec,.prog-sec p,.venue-note,.venue-note p,.cards .cap,.page-title-dark,.page-title-light{word-break:keep-all}
-.starch-intro strong,.prog-kicker{white-space:nowrap}
+/* headlines auto-shrink to always fit one line (no cut-off) */
+.starch-intro strong{white-space:nowrap;font-size:clamp(10px,2.7vw,19px)!important;letter-spacing:.4px!important;max-width:100%}
+.prog-kicker{white-space:nowrap;font-size:clamp(10px,2.7vw,16px);letter-spacing:.4px}
 /* uniform project/history cards: 2-line title reserve + compact date */
 .cards .cardp .cap .t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
 .cards .cardp .cap .d{font-size:12px}
 .page-dark .cards .cardp .cap .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* shorter poster boxes on the project/series (dark) cards */
+.page-dark .cards .cardp .ph,.page-dark .cards .cardp .soon{aspect-ratio:4/5}
 @media (max-width:480px){
-  .starch-intro strong{font-size:14px!important;letter-spacing:.3px!important}
-  .prog-kicker{font-size:13px;letter-spacing:.3px}
   .cards .cardp .cap .d{font-size:10.5px}
+  .page-dark .cards .cardp .cap .d{font-size:9.5px;letter-spacing:-.2px}
   .cards .cardp .cap .t{font-size:13px}
 }
 .btn-row{display:flex;flex-wrap:wrap;gap:4px;margin-top:16px}
 /* starch concept + guest profile */
 .prog-concept{max-width:860px;margin:0 auto 6px;text-align:center}
-.prog-kicker{font-size:16px;letter-spacing:2px;color:var(--red);font-weight:700;margin-bottom:12px}
+.prog-kicker{white-space:nowrap;font-size:clamp(10px,2.7vw,16px);letter-spacing:.6px;color:var(--red);font-weight:700;margin-bottom:12px}
 .prog-concept p{font-size:15px;line-height:1.95;color:#444}
 .guest{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;margin-top:6px}
 .guest-photo{width:150px;height:auto;flex:0 0 auto;border:1px solid var(--line);border-radius:3px;
@@ -275,8 +290,9 @@ body:not(.en) .lang-en{display:none}
   background:rgba(10,8,20,.72);backdrop-filter:blur(3px);padding:20px;animation:popFade .4s ease}
 .acl-popup[hidden]{display:none!important}
 @keyframes popFade{from{opacity:0}to{opacity:1}}
-.acl-popup-box{position:relative;max-width:460px;width:100%;border:1px solid #e3e1ea;border-radius:8px;
-  padding:46px 34px 28px;text-align:center;color:#222;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden;
+.acl-popup-box{position:relative;max-width:460px;width:100%;border:1.5px solid #111;border-radius:8px;
+  padding:46px 34px 30px;text-align:center;color:#222;box-shadow:0 34px 90px rgba(0,0,0,.5);overflow:hidden;
+  outline:1px solid #111;outline-offset:-8px;
   background:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.92)), #fff center/cover no-repeat;
   background-image:linear-gradient(rgba(255,255,255,.88),rgba(255,255,255,.92)), url('images/starch-popup-bg.jpg')}
 .acl-popup-x{position:absolute;top:10px;right:14px;background:none;border:0;color:#999;font-size:26px;cursor:pointer;line-height:1;z-index:2}
