@@ -31,7 +31,7 @@
   <div class="nav-backdrop"></div>
   <main class="no-pad">
     <section class="hero">
-      <div class="hero-video vertical"><iframe src="https://www.youtube.com/embed/spSIsVq--9g?autoplay=1&mute=1&loop=1&playlist=spSIsVq--9g&controls=0&playsinline=1&rel=0" title="AHN CONTENTS LaB" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div>
+      <div class="hero-video vertical"><iframe src="https://www.youtube.com/embed/Xz5u01rRiDM?autoplay=1&mute=1&loop=1&playlist=Xz5u01rRiDM&controls=0&playsinline=1&rel=0&modestbranding=1" title="AHN CONTENTS LaB" loading="lazy" allow="autoplay;encrypted-media;picture-in-picture" allowfullscreen></iframe></div>
       <div class="hero-content">
         <h1 class="reveal in">CREATION<br>Growth<br>Challenge</h1>
         <a class="ig-btn reveal in" data-d="2" href="https://www.instagram.com/ahn_contents_lab_official?igsh=ZDJhYjVnMGJzY2po&utm_source=qr" target="_blank" rel="noopener">instagram</a>
@@ -51,7 +51,35 @@
     </div>
       <div class="dark-band"><div class="container"><div class="video-row"><div class="embed reveal" data-d="0"><iframe src="https://www.youtube.com/embed/jEYdJU4r8_A" title="AHN CONTENTS LaB" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="embed reveal" data-d="1"><iframe src="https://www.youtube.com/embed/mlxSXlLJeEY" title="AHN CONTENTS LaB" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div><div class="embed reveal" data-d="2"><iframe src="https://www.youtube.com/embed/ipqws5T3gEs" title="AHN CONTENTS LaB" loading="lazy" allow="accelerometer;autoplay;clipboard-write;encrypted-media;gyroscope;picture-in-picture" allowfullscreen></iframe></div></div></div></div>
     </section>
+    <section class="block" style="padding-top:0"><div class="container">
+      <h2 class="sec-title reveal">CALENDAR</h2>
+      <div class="cal reveal" id="aclCal">
+        <div class="cal-head">
+          <button class="cal-nav" id="calPrev" aria-label="이전 달">‹</button>
+          <div class="cal-title" id="calTitle">—</div>
+          <button class="cal-nav" id="calNext" aria-label="다음 달">›</button>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-legend" id="calLegend"></div>
+      </div>
+    </div></section>
   </main>
+  <div class="acl-popup" id="aclPopup" hidden>
+    <div class="acl-popup-box">
+      <button class="acl-popup-x" id="aclPopupX" aria-label="닫기">&times;</button>
+      <div class="acl-popup-kicker">NEW YEAR, NEW SOUND</div>
+      <h2>AHN CONTENTS LaB <span>&times;</span> STARCH</h2>
+      <p class="pp-lead">2027년 1월, 새로운 월간 공연 시리즈가 시작됩니다.</p>
+      <p>2027년 1월부터 안성균과 다양한 게스트 아티스트가 함께하는<br>월간 라이브 프로젝트.<br>2027년, 매달 새롭게 펼쳐질 무대를 기대해 주세요.</p>
+      <div class="acl-popup-dates">
+        <a href="starch-program.html#2027-01">1월 7일<span>바이올리니스트 정지훈</span></a>
+        <a href="starch-program.html#2027-02">2월 5일<span>첼리스트 최영</span></a>
+        <a href="starch-program.html#2027-03">3월 5일<span>스페셜 기타리스트 상흠</span></a>
+      </div>
+      <p class="acl-popup-sub">날짜를 선택하면 해당 공연 안내로 이동합니다.</p>
+      <label class="acl-popup-skip"><input type="checkbox" id="aclPopupSkip"> 다시 보지 않기</label>
+    </div>
+  </div>
   <footer class="site-footer">
     <div class="footer-nav-band"><ul>
       <li><a href="about.html">ABOUT US</a></li>
@@ -70,5 +98,107 @@
   </footer>
   <button class="to-top" aria-label="맨 위로">↑</button>
   <script src="js/main.js"></script>
+  <script>
+  /* ===== STARCH announcement popup ===== */
+  (function(){
+    var pop=document.getElementById("aclPopup"); if(!pop) return;
+    var skip=false; try{ skip=localStorage.getItem("aclStarchPopupHide")==="1"; }catch(e){}
+    if(skip) return;
+    function show(){ pop.hidden=false; }
+    // show after the intro splash finishes (or soon if splash already gone)
+    var hasSplash=document.getElementById("introSplash");
+    setTimeout(show, hasSplash?3800:600);
+    function close(){
+      pop.hidden=true;
+      var cb=document.getElementById("aclPopupSkip");
+      if(cb&&cb.checked){ try{ localStorage.setItem("aclStarchPopupHide","1"); }catch(e){} }
+    }
+    document.getElementById("aclPopupX").addEventListener("click",close);
+    pop.addEventListener("click",function(e){ if(e.target===pop) close(); });
+    pop.querySelectorAll(".acl-popup-months a").forEach(function(a){ a.addEventListener("click",close); });
+  })();
+
+  /* ===== performance calendar ===== */
+  (function(){
+    var grid=document.getElementById("calGrid"); if(!grid) return;
+    var titleEl=document.getElementById("calTitle"), legend=document.getElementById("calLegend");
+    // known performances (date: YYYY-MM-DD, optional end for multi-day)
+    var EVENTS=[
+      {d:"2026-08-21", t:"Abyss's 어비스", p:"미진플로어", u:"gallery-abyss.html"},
+      {d:"2026-10-22", t:"영웅음악회 - 클래식 & 뮤지컬 갈라", p:"CTS 아트홀", u:"history.html"},
+      {d:"2026-10-23", t:"AHN CONTENTS LaB × STARCH", p:"STARCH", u:"history.html"},
+      {d:"2026-11-05", end:"2026-11-07", t:"도란도란 클래식 - 베토벤", p:"영등포아트홀", u:"history.html"},
+      {d:"2027-01-07", t:"AHN CONTENTS LaB × STARCH", p:"STARCH · 게스트 정지훈", u:"starch-program.html#2027-01"},
+      {d:"2027-02-05", t:"AHN CONTENTS LaB × STARCH", p:"STARCH", u:"starch-program.html#2027-02"},
+      {d:"2027-03-05", t:"AHN CONTENTS LaB × STARCH", p:"STARCH", u:"starch-program.html#2027-03"}
+    ];
+    // build a lookup of day -> events
+    function keyOf(y,m,d){ return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
+    function eventsOn(y,m,d){
+      var ds=keyOf(y,m,d), out=[];
+      EVENTS.forEach(function(e){
+        var s=e.d, en=e.end||e.d;
+        if(ds>=s && ds<=en) out.push(e);
+      });
+      return out;
+    }
+    function eventsInMonth(y,m){
+      var res=[];
+      EVENTS.forEach(function(e){
+        var s=e.d.slice(0,7);
+        var en=(e.end||e.d).slice(0,7); var ym=y+"-"+String(m+1).padStart(2,"0");
+        if(ym>=s && ym<=en) res.push(e);
+      });
+      return res;
+    }
+    // choose starting month: nearest event month to today
+    var now=new Date(), cy=now.getFullYear(), cm=now.getMonth();
+    (function pickNearest(){
+      var best=null,bestDist=1e9;
+      EVENTS.forEach(function(e){
+        var p=e.d.split("-"); var yy=+p[0],mm=+p[1]-1;
+        var dist=Math.abs((yy*12+mm)-(cy*12+cm));
+        if(dist<bestDist){bestDist=dist;best={y:yy,m:mm};}
+      });
+      if(best){cy=best.y;cm=best.m;}
+    })();
+    var DOW=["일","월","화","수","목","금","토"];
+    function render(){
+      titleEl.textContent=cy+"년 "+(cm+1)+"월";
+      grid.innerHTML="";
+      DOW.forEach(function(w,i){ var h=document.createElement("div"); h.className="cal-dow"+(i===0?" cal-sun":""); h.textContent=w; grid.appendChild(h); });
+      var first=new Date(cy,cm,1).getDay();
+      var days=new Date(cy,cm+1,0).getDate();
+      for(var i=0;i<first;i++){ var em=document.createElement("div"); em.className="cal-cell empty"; grid.appendChild(em); }
+      for(var d=1;d<=days;d++){
+        var cell=document.createElement("div"); cell.className="cal-cell";
+        if(new Date(cy,cm,d).getDay()===0) cell.classList.add("cal-sun");
+        var evs=eventsOn(cy,cm,d);
+        var num=document.createElement("span"); num.textContent=d; cell.appendChild(num);
+        if(evs.length){
+          cell.classList.add("ev");
+          var dot=document.createElement("span"); dot.className="dot"; cell.appendChild(dot);
+          var lb=document.createElement("span"); lb.className="evlabel"; lb.textContent=evs[0].t.split(" - ")[0]; cell.appendChild(lb);
+          (function(url){ cell.addEventListener("click",function(){ if(url) location.href=url; }); })(evs[0].u);
+        }
+        grid.appendChild(cell);
+      }
+      // legend
+      legend.innerHTML="";
+      var ms=eventsInMonth(cy,cm);
+      if(!ms.length){ var n=document.createElement("div"); n.className="noev"; n.textContent="이 달에는 등록된 공연이 없습니다."; legend.appendChild(n); }
+      ms.forEach(function(e){
+        var a=document.createElement("a"); a.href=e.u||"#";
+        var sd=e.d.slice(8), ed=(e.end||e.d).slice(8);
+        var range=(e.end&&ed!==sd)?(sd+"~"+ed):sd;
+        a.innerHTML='<span class="ld">'+(cm+1)+"/"+parseInt(range)+'</span><span>'+e.t+' · '+e.p+'</span>';
+        legend.appendChild(a);
+      });
+    }
+    document.getElementById("calPrev").addEventListener("click",function(){ cm--; if(cm<0){cm=11;cy--;} render(); });
+    document.getElementById("calNext").addEventListener("click",function(){ cm++; if(cm>11){cm=0;cy++;} render(); });
+    render();
+  })();
+  </script>
 </body>
 </html>
