@@ -65,22 +65,6 @@
       </div>
     </div></section>
   </main>
-  <div class="acl-popup" id="aclPopup" hidden>
-    <div class="acl-popup-box">
-      <button class="acl-popup-x" id="aclPopupX" aria-label="닫기">&times;</button>
-      <div class="acl-popup-kicker">NEW YEAR, NEW SOUND</div>
-      <h2>AHN CONTENTS LaB <span class="nbx"><span>&times;</span> STARCH</span></h2>
-      <p class="pp-lead"><span class="lang-ko">2027년 1월, 새로운 월간 공연 시리즈가 시작됩니다.</span><span class="lang-en">A new monthly live series begins in January 2027.</span></p>
-      <p><span class="lang-ko">2027년 1월부터 안성균과<br>다양한 게스트 아티스트가 함께하는<br>월간 라이브 프로젝트.<br>2027년, 매달 새롭게 펼쳐질 무대를 기대해 주세요.</span><span class="lang-en">A monthly live project with Ahn Sung Kyoun<br>and a different guest artist each month.<br>Look forward to a new stage every month in 2027.</span></p>
-      <div class="acl-popup-dates">
-        <a href="starch-program.html#2027-01"><span class="lang-ko">1월 7일</span><span class="lang-en">Jan 7</span><span><span class="lang-ko">바이올리니스트 정지훈</span><span class="lang-en">Violinist Jeong Jihoon</span></span></a>
-        <a href="starch-program.html#2027-02"><span class="lang-ko">2월 5일</span><span class="lang-en">Feb 5</span><span><span class="lang-ko">첼리스트 최영</span><span class="lang-en">Cellist Choi Young</span></span></a>
-        <a href="starch-program.html#2027-03"><span class="lang-ko">3월 5일</span><span class="lang-en">Mar 5</span><span><span class="lang-ko">스페셜 기타리스트 상흠</span><span class="lang-en">Special Guitarist Sang Heum</span></span></a>
-      </div>
-      <p class="acl-popup-sub"><span class="lang-ko">날짜를 선택하면 해당 공연 안내로 이동합니다.</span><span class="lang-en">Select a date to view that performance.</span></p>
-      <label class="acl-popup-skip"><input type="checkbox" id="aclPopupSkip"> <span class="lang-ko">다시 보지 않기</span><span class="lang-en">Don't show again</span></label>
-    </div>
-  </div>
   <footer class="site-footer">
     <div class="footer-nav-band"><ul>
       <li><a href="about.html">ABOUT US</a></li>
@@ -115,25 +99,6 @@
   })();
   </script>
   <script>
-  /* ===== STARCH announcement popup ===== */
-  (function(){
-    var pop=document.getElementById("aclPopup"); if(!pop) return;
-    var skip=false; try{ skip=localStorage.getItem("aclStarchPopupHide")==="1"; }catch(e){}
-    if(skip) return;
-    function show(){ pop.hidden=false; }
-    // show after the intro splash finishes (or soon if splash already gone)
-    var hasSplash=document.getElementById("introSplash");
-    setTimeout(show, hasSplash?3800:600);
-    function close(){
-      pop.hidden=true;
-      var cb=document.getElementById("aclPopupSkip");
-      if(cb&&cb.checked){ try{ localStorage.setItem("aclStarchPopupHide","1"); }catch(e){} }
-    }
-    document.getElementById("aclPopupX").addEventListener("click",close);
-    pop.addEventListener("click",function(e){ if(e.target===pop) close(); });
-    pop.querySelectorAll(".acl-popup-months a").forEach(function(a){ a.addEventListener("click",close); });
-  })();
-
   /* ===== performance calendar ===== */
   (function(){
     var grid=document.getElementById("calGrid"); if(!grid) return;
@@ -143,10 +108,7 @@
       {d:"2026-08-21", t:"Abyss's 어비스", p:"미진플로어", u:"gallery-abyss.html"},
       {d:"2026-10-22", t:"영웅음악회 - 클래식 & 뮤지컬 갈라", p:"CTS 아트홀", u:"history.html"},
       {d:"2026-10-23", t:"AHN CONTENTS LaB × STARCH", p:"STARCH", u:"history.html"},
-      {d:"2026-11-05", end:"2026-11-07", t:"도란도란 클래식 - 베토벤", p:"영등포아트홀", u:"history.html"},
-      {d:"2027-01-07", t:"AHN CONTENTS LaB × STARCH", p:"STARCH · 게스트 정지훈", u:"starch-program.html#2027-01"},
-      {d:"2027-02-05", t:"AHN CONTENTS LaB × STARCH", p:"STARCH", u:"starch-program.html#2027-02"},
-      {d:"2027-03-05", t:"AHN CONTENTS LaB × STARCH", p:"STARCH", u:"starch-program.html#2027-03"}
+      {d:"2026-11-05", end:"2026-11-07", t:"도란도란 클래식 - 베토벤", p:"영등포아트홀", u:"history.html"}
     ];
     // build a lookup of day -> events
     function keyOf(y,m,d){ return y+"-"+String(m+1).padStart(2,"0")+"-"+String(d).padStart(2,"0"); }
